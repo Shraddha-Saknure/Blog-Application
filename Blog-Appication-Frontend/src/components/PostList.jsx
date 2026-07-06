@@ -49,30 +49,33 @@ function PostList() {
     loadPosts();
   }, []);
 
-  if (loading) return <p className="text-center mt-10 text-gray-500">Loading posts...</p>;
-  if (error)   return <p className="text-center mt-10 text-red-500">{error}</p>;
-  if (!posts.length) return <p className="text-center mt-10 text-gray-400">No posts yet.</p>;
+  if (loading) return <p className="loading-state">Loading posts...</p>;
+  if (error) return <p className="error-state">{error}</p>;
+  if (!posts.length) return <p className="empty-state">No posts available yet. Add one to activate the dashboard.</p>;
 
   return (
-    <div className="mt-6 grid gap-6">
+    <div className="post-shell">
       {posts.map((post) => (
-        <div key={post.id} className="bg-white p-6 rounded-2xl shadow-md hover:shadow-xl transition">
-          <h2 className="text-2xl font-bold text-gray-800 mb-2">{post.title}</h2>
-          <p className="text-gray-600 mb-4 line-clamp-3">{post.content}</p>
-          <p className="text-sm text-gray-400 mb-4">✍️ By {post.author}</p>
-
-          <div className="flex justify-between items-center">
-            <Link to={`/edit/${post.id}`} className="bg-yellow-400 hover:bg-yellow-500 text-sm px-4 py-2 rounded-lg transition">
-              ✏️ Edit
-            </Link>
-            <button
-              onClick={() => handleDelete(post.id)}
-              className="bg-red-500 hover:bg-red-600 text-white text-sm px-4 py-2 rounded-lg transition"
-            >
-              🗑️ Delete
-            </button>
+        <article key={post.id} className="post-card">
+          <div>
+            <h3 className="post-title">{post.title}</h3>
+            <p className="post-description">{post.content}</p>
           </div>
-        </div>
+
+          <div className="post-meta">
+            <span className="post-author">By {post.author || "unknown"}</span>
+            <div className="card-actions">
+              <Link to={`/edit/${post.id}`} className="action-btn btn-edit">
+                <span className="btn-icon">✎</span>
+                <span className="btn-text">Edit</span>
+              </Link>
+              <button type="button" onClick={() => handleDelete(post.id)} className="action-btn btn-delete">
+                <span className="btn-icon">✕</span>
+                <span className="btn-text">Remove</span>
+              </button>
+            </div>
+          </div>
+        </article>
       ))}
     </div>
   );

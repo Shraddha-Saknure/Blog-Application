@@ -34,60 +34,52 @@ function CreatePost() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 flex items-center justify-center p-6">
-      <form
-        onSubmit={handleSubmit}
-        className="w-full max-w-2xl bg-white p-8 rounded-2xl shadow-lg"
-      >
-        <h2 className="text-2xl font-bold text-gray-800 mb-6 text-center">
-          ✍️ Create New Post
-        </h2>
+    <div className="app-shell" style={{ paddingTop: "2rem" }}>
+      <form onSubmit={handleSubmit} className="form-panel">
+        <h2>Create New Post</h2>
 
-        {/* Error Banner */}
-        {error && (
-          <p className="text-red-500 text-sm mb-4 text-center">{error}</p>
-        )}
+        {error && <p className="error-message">{error}</p>}
 
-        <div className="mb-4">
-          <label className="block text-gray-600 mb-1">Title</label>
+        <div className="form-field">
+          <label htmlFor="title">Title</label>
           <input
+            id="title"
             name="title"
             value={post.title}
-            placeholder="Enter post title"
+            placeholder="Post headline"
             onChange={handleChange}
-            className="w-full border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none p-3 rounded-lg transition"
+            className="form-input"
           />
         </div>
 
-        <div className="mb-4">
-          <label className="block text-gray-600 mb-1">Content</label>
+        <div className="form-field">
+          <label htmlFor="content">Content</label>
           <textarea
+            id="content"
             name="content"
             value={post.content}
-            rows="5"
-            placeholder="Write your content here..."
+            rows="7"
+            placeholder="Describe the article..."
             onChange={handleChange}
-            className="w-full border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none p-3 rounded-lg transition"
+            className="form-textarea"
           />
         </div>
 
-        <div className="mb-6">
-          <label className="block text-gray-600 mb-1">Author</label>
+        <div className="form-field">
+          <label htmlFor="author">Author</label>
           <input
+            id="author"
             name="author"
             value={post.author}
-            placeholder="Your name"
+            placeholder="Your name or system identity"
             onChange={handleChange}
-            className="w-full border border-gray-300 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none p-3 rounded-lg transition"
+            className="form-input"
           />
         </div>
 
-        <button
-          type="submit"
-          disabled={submitting}
-          className="w-full bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-semibold py-3 rounded-lg transition shadow-md"
-        >
-          {submitting ? "Publishing..." : "🚀 Publish Post"}
+        <button type="submit" disabled={submitting} className="btn-primary">
+          <span className="btn-icon">✎</span>
+          <span className="btn-text">{submitting ? "Publishing..." : "Publish Post"}</span>
         </button>
       </form>
     </div>
