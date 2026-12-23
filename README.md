@@ -1,44 +1,37 @@
-# run project:
+# Blog application
 
-## 1. Start the backend
+React frontend and Spring Boot/MySQL backend for basic blog post management.
 
-Open a terminal and run these commands:
+## Start the backend
+
+Create the `BlogApplicationdb` database in MySQL. Then open PowerShell in `Blog-Application-Backend` and run:
 
 ```powershell
-cd "C:\Users\Shraddha\OneDrive\Attachments\project\BlogApplication(React.js, Spring Boot, MySQL)\Blog-Application-Backend"
-.\mvnw spring-boot:run
+$env:DB_USERNAME = "root"
+$env:DB_PASSWORD = "your-local-password"
+.\mvnw.cmd spring-boot:run
 ```
 
-The backend runs on:
+The API listens on `http://localhost:8082`. The connection defaults can be overridden with `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD`.
 
-- `http://localhost:8082`
-- API path: `/api/posts`
+## Start the frontend
 
-## 2. Start the frontend
-
-Open another terminal and run:
+From the repository root:
 
 ```powershell
-cd "C:\Users\Shraddha\OneDrive\Attachments\project\BlogApplication(React.js, Spring Boot, MySQL)\Blog-Appication-Frontend"
-npm install
 npm run dev
 ```
 
-The frontend runs on:
+The Vite development server runs on `http://localhost:5173` and proxies `/api` requests to the backend.
 
-- `http://localhost:5173`
+## Build and test
 
-## 3. Open the app
-
-Open your browser and go to:
-
-```text
-http://localhost:5173/
+```powershell
+npm run build
 ```
 
-## 4. Troubleshooting
+Backend tests can be run from `Blog-Application-Backend`:
 
-- If the backend does not start, verify MySQL is running and the database `BlogApplicationdb` is created.
-- Backend DB settings are in `Blog-Application-Backend/src/main/resources/application.properties`.
-- If the frontend fails, ensure the backend is already running and that `npm install` completed successfully.
-
+```powershell
+.\mvnw.cmd test
+```
