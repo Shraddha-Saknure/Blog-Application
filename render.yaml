@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: blog-application-backend
+    runtime: docker
+    plan: free
+    rootDir: Blog-Application-Backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/posts
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: postgres
+      - key: DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
