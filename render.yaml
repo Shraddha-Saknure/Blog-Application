@@ -3,6 +3,7 @@ services:
     name: blog-application-backend
     runtime: docker
     plan: free
+    region: ohio
     rootDir: Blog-Application-Backend
     dockerfilePath: ./Dockerfile
     healthCheckPath: /api/posts
