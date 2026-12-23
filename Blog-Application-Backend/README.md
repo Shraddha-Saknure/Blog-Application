@@ -2,24 +2,28 @@
 
 Spring Boot REST API for creating, listing, editing, and deleting blog posts.
 
-## Requirements
+## Run locally
 
-- Java 17 or newer
-- MySQL 8
-
-Create a MySQL database named `BlogApplicationdb` before starting the API. Set `DB_USERNAME` and `DB_PASSWORD` for your local MySQL account if the defaults do not apply.
-
-## Run
+Java 17 or newer is required. The default `local` profile uses a file-backed H2 database in `data/`, so the API runs without a MySQL installation or credentials.
 
 From this directory, in PowerShell:
 
 ```powershell
+.\mvnw.cmd spring-boot:run
+```
+
+The API listens on `http://localhost:8082`. Posts persist in the local `data/` directory. The port can be changed with `PORT` or `SERVER_PORT`.
+
+To use a local MySQL database instead, create `BlogApplicationdb` and run:
+
+```powershell
+$env:SPRING_PROFILES_ACTIVE = "mysql"
 $env:DB_USERNAME = "root"
 $env:DB_PASSWORD = "your-local-password"
 .\mvnw.cmd spring-boot:run
 ```
 
-The API listens on `http://localhost:8082`. Database connection values can also be supplied with `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD`; the port can be changed with `PORT` or `SERVER_PORT`.
+MySQL connection values can also be supplied with `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD`.
 
 ## API
 
@@ -47,7 +51,7 @@ Tests use an in-memory H2 database and do not require MySQL.
 
 ## Deploy to Railway
 
-Create a Railway service from this repository and set its root directory to `/Blog-Application-Backend`. Railway will build the included `Dockerfile`. Add a Railway MySQL service, then configure these variables on the backend service using the connection values shown by the MySQL service:
+Create a Railway service from this repository and set its root directory to `/Blog-Application-Backend`. Railway will build the included `Dockerfile`, which activates the `mysql` profile. Add a MySQL service, then configure these variables on the backend service using the connection values shown by the MySQL service:
 
 - `DB_URL`: `jdbc:mysql://<host>:<port>/<database>?useSSL=false&serverTimezone=UTC`
 - `DB_USERNAME`: MySQL username

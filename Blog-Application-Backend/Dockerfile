@@ -7,5 +7,6 @@ RUN mvn -B clean package -DskipTests
 FROM eclipse-temurin:17-jre
 WORKDIR /app
 COPY --from=build /workspace/target/blog-application-backend-1.0.0-SNAPSHOT.jar /app/app.jar
+ENV SPRING_PROFILES_ACTIVE=mysql
 EXPOSE 8080
 ENTRYPOINT ["java", "-jar", "/app/app.jar"]

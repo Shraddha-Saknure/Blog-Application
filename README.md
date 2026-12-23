@@ -1,18 +1,16 @@
 # Blog application
 
-React frontend and Spring Boot/MySQL backend for basic blog post management.
+React frontend and Spring Boot backend for basic blog post management.
 
 ## Start the backend
 
-Create the `BlogApplicationdb` database in MySQL. Then open PowerShell in `Blog-Application-Backend` and run:
+Open PowerShell in `Blog-Application-Backend` and run:
 
 ```powershell
-$env:DB_USERNAME = "root"
-$env:DB_PASSWORD = "your-local-password"
 .\mvnw.cmd spring-boot:run
 ```
 
-The API listens on `http://localhost:8082`. The connection defaults can be overridden with `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD`.
+The backend runs at `http://localhost:8082` and uses a persistent local H2 database by default; no database setup is required.
 
 ## Start the frontend
 
@@ -23,6 +21,8 @@ npm run dev
 ```
 
 The Vite development server runs on `http://localhost:5173` and proxies `/api` requests to the backend.
+
+To use MySQL locally instead, create `BlogApplicationdb`, set `SPRING_PROFILES_ACTIVE=mysql`, `DB_USERNAME`, and `DB_PASSWORD`, then start the backend.
 
 ## Build and test
 
