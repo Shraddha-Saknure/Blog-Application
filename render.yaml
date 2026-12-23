@@ -1,9 +1,10 @@
 services:
   - type: web
-    name: blog-application-backend
+    name: Blog-Application-Backend
     runtime: docker
     plan: free
-    region: ohio
+    region: oregon
+    repo: https://github.com/Shraddha-Saknure/Blog-Application.git
     rootDir: Blog-Application-Backend
     dockerfilePath: ./Dockerfile
     healthCheckPath: /api/posts
