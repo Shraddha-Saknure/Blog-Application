@@ -35,3 +35,9 @@ Backend tests can be run from `Blog-Application-Backend`:
 ```powershell
 .\mvnw.cmd test
 ```
+
+## Deploy
+
+The frontend is configured for Vercel. The Spring Boot backend can be deployed separately to Railway using the Dockerfile in `Blog-Application-Backend`; setup steps and required database variables are in that folder's README.
+
+After the backend is public, set `VITE_API_URL` in the Vercel project to `https://<backend-domain>/api/posts` and redeploy. Set the backend's `CORS_ALLOWED_ORIGINS` to the exact Vercel frontend origin. Do not use the frontend's relative `/api/posts` URL in production: Vite's `/api` proxy only works locally, and Vercel's SPA rewrite sends unmatched paths to `index.html`.
